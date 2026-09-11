@@ -29,7 +29,7 @@ export default function Home() {
           </div>
           <div className="hero__shot">
             <div className="hero__chrome" aria-hidden="true"><span /><span /><span /></div>
-            <img src="/img/screenshots/clinical-workspace.jpg" alt="WintEHR clinical workspace showing a synthetic patient summary" width="1280" height="800" />
+            <img src="/img/screenshots/clinical-workspace.jpg" alt="WintEHR clinical workspace showing a synthetic patient summary" width="1566" height="785" />
             <div className="hero__card" aria-hidden="true">
               <b>CDS Hooks · patient-view</b>
               Renal dosing: eGFR 41 — consider reducing metformin.
