@@ -1,0 +1,22 @@
+name: Perseus ETL profile for Broadsea
+type: deployment
+summary: Switch on OHDSI Perseus — a visual source-to-OMOP mapping tool — as a Docker Compose profile on an existing Broadsea deployment.
+description: |
+  Broadsea activates optional services by Compose profile. This listing documents the
+  **Perseus** profile: a browser-based tool for designing the ETL from a source schema into
+  the OMOP CDM, useful for the "how does my institution's data become OMOP?" conversation
+  that every research-track course reaches.
+
+  Read `PERSEUS.md` in the Broadsea repo first; Perseus needs its own database and several
+  extra containers, so plan the extra RAM.
+repo: https://github.com/ExCITE-Informatics-Platform/Broadsea
+homepage: https://github.com/ExCITE-Informatics-Platform/Broadsea/blob/main/PERSEUS.md
+install: 'docker compose --profile perseus up -d'
+plugs_into: [Broadsea]
+maintainers:
+  - name: ExCITE core team
+    github: ExCITE-Informatics-Platform
+license: Apache-2.0
+tier: core
+tags: [ohdsi, perseus, etl, omop, compose-profile]
+added: 2025-11-01

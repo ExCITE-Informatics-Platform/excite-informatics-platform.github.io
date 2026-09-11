@@ -1,0 +1,10 @@
+{
+  "generated": "seed",
+  "note": "Regenerated in CI by scripts/fetch-github.js. This seed was built from repo commit history.",
+  "contributors": [
+    { "login": "ultraub", "name": "Robert Barrett", "repos": ["WintEHR", "InformaticsClassroom", "InformaticsCourses", "ExCITE", "Broadsea", "JupyterHubClassroom"], "url": "https://github.com/ultraub" },
+    { "login": "seanr87", "name": "Sean O'Reilly", "repos": ["ExCITE", "JupyterHubClassroom", "InformaticsClassroom", "InformaticsCourses"], "url": "https://github.com/seanr87" },
+    { "login": "alexbarrington", "name": "Alex Barrington", "repos": ["WintEHR"], "url": "https://github.com/alexbarrington" }
+  ],
+  "helpWanted": []
+}

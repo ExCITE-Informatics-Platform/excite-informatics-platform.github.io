@@ -1,0 +1,32 @@
+{
+  "name": "excite-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public site for ExCITE — Educators' Clinical Informatics Training Environment",
+  "scripts": {
+    "start": "docusaurus start",
+    "prebuild": "node scripts/validate-marketplace.js",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve",
+    "clear": "docusaurus clear",
+    "validate:marketplace": "node scripts/validate-marketplace.js",
+    "sync:docs": "bash scripts/sync-docs.sh",
+    "fetch:github": "node scripts/fetch-github.js"
+  },
+  "dependencies": {
+    "@docusaurus/core": "^3.10.2",
+    "@docusaurus/preset-classic": "^3.10.2",
+    "@mdx-js/react": "^3.0.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "clsx": "^2.1.1",
+    "js-yaml": "^4.1.0",
+    "prism-react-renderer": "^2.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

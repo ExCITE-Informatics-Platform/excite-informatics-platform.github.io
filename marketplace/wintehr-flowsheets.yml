@@ -1,0 +1,27 @@
+name: Nursing Flowsheets
+type: wintehr-module
+summary: The pilot WintEHR clinical module — a nursing vitals grid with LOINC-coded Observations, read it as the template.
+description: |
+  Flowsheets is the module the WintEHR module contract was written against. It adds a
+  **Flowsheet** workspace tab for charting vitals as a time-series grid, writing each cell
+  back as a LOINC-coded FHIR `Observation` so the same data trends in Results Review.
+
+  It ships inside WintEHR as a *builtin* module, which means it is on by default and can be
+  switched off per deployment with `WINTEHR_DISABLED_MODULES=flowsheets` without deleting
+  code. Anyone building a new clinical module should start by reading its backend and
+  frontend directories side by side — one key, three explicit wiring edits, documented in
+  `docs/MODULES.md`.
+repo: https://github.com/ExCITE-Informatics-Platform/WintEHR
+homepage: https://github.com/ExCITE-Informatics-Platform/WintEHR/blob/main/docs/MODULES.md
+install: '{ "key": "flowsheets", "source": "builtin" }   # in wintehr.modules.json, then: python3 scripts/sync-modules.py'
+plugs_into: [WintEHR]
+compatible_with: ["WintEHR >= 1.0"]
+maintainers:
+  - name: ExCITE core team
+    github: ExCITE-Informatics-Platform
+license: Apache-2.0
+tier: core
+adds_backend_routes: true
+screenshot: /img/screenshots/flowsheet.jpg
+tags: [nursing, vitals, flowsheets, observation, loinc]
+added: 2025-11-01

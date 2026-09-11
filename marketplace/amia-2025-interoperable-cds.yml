@@ -1,0 +1,20 @@
+name: AMIA 2025 Interoperable CDS Demo
+type: lesson
+summary: The notebook presented at AMIA 2025 — selected sections showing CDS Hooks, CQL and FHIR working together across the platform.
+description: |
+  The demonstration ExCITE brought to AMIA 2025, trimmed to the sections that run
+  standalone. It shows the interoperable-CDS story end to end: a CQL rule authored in
+  WintEHR's CDS Studio, exposed as a CDS Hooks service, firing on a synthetic patient, with
+  the resulting card and the FHIR resources it prefetched.
+
+  Useful as a 20-minute platform tour for a faculty meeting as much as for a class.
+repo: https://github.com/ExCITE-Informatics-Platform/InformaticsCourses
+install: 'https://<jupyterhub>/hub/user-redirect/git-pull?repo=https://github.com/ExCITE-Informatics-Platform/InformaticsCourses&branch=main&subPath=AMIA_2025_Demo'
+plugs_into: [WintEHR, JupyterHubClassroom]
+maintainers:
+  - name: ExCITE core team
+    github: ExCITE-Informatics-Platform
+license: Apache-2.0
+tier: core
+tags: [amia, cds-hooks, cql, demo]
+added: 2025-11-01

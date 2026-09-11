@@ -1,0 +1,20 @@
+name: OHDSI ATLAS Workshop Sandbox
+type: ohdsi
+summary: A guided notebook for a first cohort definition and characterisation in Broadsea's Atlas, written for a half-day workshop.
+description: |
+  A single sandbox notebook that walks a workshop group through the OHDSI workflow on a
+  Broadsea instance: find concepts with the vocabulary search, build a cohort definition in
+  Atlas, generate it against the OMOP CDM, and read the Achilles characterisation.
+
+  Needs a Broadsea deployment with vocabularies loaded from Athena (5–10 GB; the load takes
+  10–30 minutes and is the step people forget).
+repo: https://github.com/ExCITE-Informatics-Platform/InformaticsCourses
+install: 'https://<jupyterhub>/hub/user-redirect/git-pull?repo=https://github.com/ExCITE-Informatics-Platform/InformaticsCourses&branch=main&subPath=ohdsi'
+plugs_into: [Broadsea, JupyterHubClassroom]
+maintainers:
+  - name: ExCITE core team
+    github: ExCITE-Informatics-Platform
+license: Apache-2.0
+tier: core
+tags: [ohdsi, atlas, omop, cohort, workshop]
+added: 2025-11-01

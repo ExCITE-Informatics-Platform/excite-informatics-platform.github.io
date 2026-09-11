@@ -1,0 +1,24 @@
+# Validates marketplace manifests and checks the site builds, on pull requests.
+name: Validate
+on:
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - name: Validate marketplace manifests
+        run: npm run validate:marketplace
+      - name: Check listing repositories resolve
+        run: |
+          set -e
+          for f in marketplace/*.yml; do
+            url=$(node -e "console.log(require('js-yaml').load(require('fs').readFileSync('$f','utf8')).repo)")
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L "$url")
+            echo "$code $url"
+            [ "$code" = "200" ] || { echo "::error file=$f::repo URL returned $code"; exit 1; }
+          done
+      - run: npm run build

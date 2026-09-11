@@ -1,0 +1,22 @@
+name: CDS Assessments 1–3
+type: lesson
+summary: Introduction, development and evaluation of clinical decision support, built as CDS Hooks services against WintEHR.
+description: |
+  The clinical-decision-support track in InformaticsCourses: **1h** (what a CDS Hook is, reading
+  a card), **2d** (writing a service that returns cards for `patient-view` and `order-select`,
+  registered in WintEHR by URL), and **3e** (evaluating a rule's precision and alert burden
+  against the synthetic cohort).
+
+  Pairs with WintEHR's *register an external CDS service* path — the lightest way to extend
+  the EHR, with zero code in the WintEHR repo.
+repo: https://github.com/ExCITE-Informatics-Platform/InformaticsCourses
+install: 'https://<jupyterhub>/hub/user-redirect/git-pull?repo=https://github.com/ExCITE-Informatics-Platform/InformaticsCourses&branch=main&subPath=cds_fhir'
+plugs_into: [JupyterHubClassroom, WintEHR]
+maintainers:
+  - name: ExCITE core team
+    github: ExCITE-Informatics-Platform
+license: Apache-2.0
+tier: core
+screenshot: /img/screenshots/cds-cards.jpg
+tags: [cds-hooks, decision-support, notebooks, assessment]
+added: 2025-11-01
