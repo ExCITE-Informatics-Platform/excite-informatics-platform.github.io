@@ -11,7 +11,7 @@ ExCITE — the Educators' Clinical Informatics Training Environment — now has 
 
 What's here:
 
-- **[Platform](/platform)** — the five modules, the standards each one exposes, how they connect, and what each deployment shape costs to run.
+- **[Platform](/platform)** — the five modules, the standards each one exposes, how they connect, and what each deployment shape needs.
 - **[Marketplace](/marketplace)** — a catalogue of things that plug into the platform: CDS services, SMART apps, WintEHR clinical modules, lesson packs, OHDSI studies and deployment recipes. It opens with six Core listings drawn from what already ships, and a [one-pull-request submission process](/marketplace/submit) for everything else.
 - **[Docs](/docs)** — one navigation across every module's documentation, mirrored nightly from the repositories that own it.
 - **[Demo](/demo)** — a guided tour; hosted instances will appear here when we have somewhere to run them.

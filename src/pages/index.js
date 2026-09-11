@@ -42,7 +42,7 @@ export default function Home() {
           <div className="paths">
             <div className="path">
               <h3>Evaluate</h3>
-              <p>Building a course or a program? See what each module teaches, what it costs to run, and who else uses it.</p>
+              <p>Building a course or a program? See what each module teaches, what it takes to run, and who else uses it.</p>
               <Link to="/platform">What&rsquo;s in the platform →</Link>
             </div>
             <div className="path">

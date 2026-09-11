@@ -12,7 +12,7 @@ const projects = [
   { name: 'New course tracks', status: 'Ongoing', repo: 'InformaticsCourses',
     text: 'The FHIR, CDS and OHDSI tracks exist. Terminology (UMLS, SNOMED mapping), imaging informatics over the DICOM viewer, and SMART app development are the obvious next ones.' },
   { name: 'Hosted demo instances', status: 'Needs funding', repo: 'Platform',
-    text: 'One VM running WintEHR and Atlas with a nightly reset would let evaluators try the platform without deploying it. Roughly a small cloud VM per month.' },
+    text: 'One VM running WintEHR and Atlas with a nightly reset would let evaluators try the platform without deploying it.' },
 ];
 
 export default function Projects() {

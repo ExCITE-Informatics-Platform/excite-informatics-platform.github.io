@@ -78,10 +78,15 @@ rewrite_links() { # file — repo-relative links in the umbrella repo become sit
     -e "s#Educational and Clinical Information Technology Environment#Educators' Clinical Informatics Training Environment#g" \
     "$1"
 }
+strip_costs() { # file — the site carries no pricing; drop cost rows, estimates and the Azure cost section
+  sed -i -e '/^| \*\*Cost\*\* |/d' -e '/^\*\*Total Cost Estimate\*\*/d' "$1"
+  awk '/^### Azure Cost Optimization/{skip=1; next} skip && /^#{2,3} /{skip=0} !skip' "$1" > "$1.tmp" && mv "$1.tmp" "$1"
+}
 add_guide() { # file title slug position
   printf -- '---\ntitle: "%s"\nslug: /platform/%s\nsidebar_position: %s\n---\n\n' "$2" "$3" "$4" > "docs/platform/$3.md"
   sed -e '1{/^# /d}' -e '/^\*\*Last Updated\*\*/d' "$TMP/ExCITE/$1" >> "docs/platform/$3.md"
   rewrite_links "docs/platform/$3.md"
+  strip_costs "docs/platform/$3.md"
 }
 add_guide DEPLOYMENT.md    "Deployment guide"  deployment    1
 add_guide PREREQUISITES.md "Prerequisites"     prerequisites 2

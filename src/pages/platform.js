@@ -7,12 +7,12 @@ import { StdChip } from '../components/Chips';
 const strategies = [
   { name: 'Single server', when: 'Development, a seminar, fewer than 10 students', size: '16 GB RAM · 8 cores · 200 GB SSD minimum', note: 'All five modules on one Docker host. WintEHR backend and JupyterHub both want port 8000 — move JupyterHub to 8001.' },
   { name: 'Three servers', when: 'A cohort of 20–30, research use', size: 'Clinical 4c/16 GB · Research 4c/8 GB · Education 8c/16 GB', note: 'Recommended for production. JupyterHub points at the clinical server\'s FHIR endpoint over the network.' },
-  { name: 'Azure', when: 'Institutional login, 30–50 users', size: '≈ 14 vCPU · 40 GB · 400 GB across VMs and managed Postgres', note: 'Roughly $535–910 per month as documented; InformaticsClassroom on App Service with Azure AD.' },
+  { name: 'Azure', when: 'Institutional login, 30–50 users', size: '≈ 14 vCPU · 40 GB · 400 GB across VMs and managed Postgres', note: 'Managed Postgres per module; InformaticsClassroom on App Service with Azure AD login.' },
 ];
 
 export default function Platform() {
   return (
-    <Layout title="Platform" description="The five ExCITE modules, the standards each exposes, how they connect, and what they cost to run.">
+    <Layout title="Platform" description="The five ExCITE modules, the standards each exposes, how they connect, and what each deployment shape needs.">
       <main className="ex-wrap">
         <header style={{ paddingBlock: '3rem 1.5rem' }}>
           <div className="ex-eyebrow">Platform</div>
@@ -22,7 +22,7 @@ export default function Platform() {
         <nav className="subnav" aria-label="Modules">
           {modules.map((m) => <a key={m.key} href={`#${m.key}`}>{m.name}</a>)}
           <a href="#integration">Integration</a>
-          <a href="#deploy">Deployment &amp; cost</a>
+          <a href="#deploy">Deployment</a>
         </nav>
 
         {modules.map((m) => (
@@ -81,8 +81,8 @@ export default function Platform() {
         </section>
 
         <section className="ex-section" id="deploy">
-          <h2>Deployment and cost</h2>
-          <p className="ex-sub">Three documented shapes. Figures are the repositories&rsquo; own; treat the Azure number as an order of magnitude.</p>
+          <h2>Deployment shapes</h2>
+          <p className="ex-sub">Three documented shapes. Sizes are the repositories&rsquo; own recommendations.</p>
           <div className="ex-table-wrap">
             <table className="ex-table">
               <thead><tr><th>Shape</th><th>When</th><th>Size</th><th>Notes</th></tr></thead>

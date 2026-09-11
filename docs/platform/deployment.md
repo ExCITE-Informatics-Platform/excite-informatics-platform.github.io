@@ -32,7 +32,6 @@ Comprehensive deployment strategies for the ExCITE integrated healthcare informa
 | Criteria | Single-Server | Distributed | Azure Cloud |
 |----------|--------------|-------------|-------------|
 | **Users** | 5-8 | 20-30 | 30-50+ |
-| **Cost** | Low ($0 dev) | Medium (hardware) | High ($535-910/mo) |
 | **Complexity** | Low | Medium | High |
 | **Scalability** | Limited | Moderate | High |
 | **Availability** | Basic | Improved | Enterprise |
@@ -483,7 +482,6 @@ response = requests.get(f"{fhir_base}/Patient?_count=10")
 
 **Use Case**: Enterprise deployment with Azure AD integration, managed services, high availability
 
-**Total Cost Estimate**: $535-910/month
 
 ### Azure Architecture
 
@@ -752,33 +750,6 @@ az webapp deploy \
   --name informatics-classroom \
   --src-path .
 ```
-
-### Azure Cost Optimization
-
-**Cost Breakdown** (monthly estimates):
-
-| Resource | Configuration | Cost/Month |
-|----------|--------------|------------|
-| WintEHR VM | Standard_B2ms | ~$60 |
-| WintEHR PostgreSQL | Basic 1 vCore | ~$40 |
-| Broadsea VM | Standard_D4s_v3 | ~$140 |
-| Broadsea PostgreSQL | GP 2 vCores | ~$120 |
-| JupyterHub VM | Standard_D4s_v3 | ~$140 |
-| JupyterHub PostgreSQL | Basic 1 vCore | ~$30 |
-| InformaticsClassroom App | B2 | ~$60 |
-| Cosmos DB | Serverless | ~$25-100 |
-| Storage/Networking | Standard | ~$50 |
-| **Total** | | **$535-910** |
-
-**Optimization Strategies**:
-1. **Reserved Instances**: 1-year commitment saves ~30%, 3-year saves ~60%
-2. **Auto-Shutdown**: Configure VMs to stop during non-business hours
-3. **Spot Instances**: Use for non-critical workloads (up to 90% savings)
-4. **Managed Disk Optimization**: Use Standard SSD instead of Premium
-5. **Cosmos DB Serverless**: Pay per request instead of provisioned throughput
-6. **Azure Hybrid Benefit**: Use existing Windows Server licenses
-
----
 
 ## Module-Specific Deployment
 
