@@ -1,0 +1,33 @@
+name: hl7bridge
+type: deployment
+summary: HL7 v2, DICOM and FHIR toolkit with an MLLP listener, message linting and a v2-to-FHIR bridge. Synthetic data only.
+description: |
+  **hl7bridge** is an open source Python toolkit for HL7 v2, DICOM and FHIR integration work.
+  It runs an MLLP listener that answers every message with one explicit ACK, explains a
+  message field by field, lints messages against per-hospital profiles, and sends and replays
+  messages over MLLP. It maps ADT, orders and results to FHIR (Patient, Encounter,
+  ServiceRequest, DiagnosticReport and Observation), either offline as transaction Bundles or
+  straight to a FHIR server such as WintEHR's. A deterministic generator makes a full synthetic
+  day of traffic with a labeled list of seeded defects, so every result can be checked against
+  known answers.
+
+  **Synthetic data only.** hl7bridge is not a certified medical device and has not had a
+  security review for real patient data. Do not point it at real PHI.
+
+  This listing is a tool, not a lesson: none of the listing types fit a standalone Python
+  package, so `deployment` was the closest. Happy to move it if the maintainers prefer another
+  type or a new one.
+
+  Install it with `pip install hl7bridge` (Python 3.12 or newer). The hospital profiles and
+  sample messages ship inside the package.
+repo: https://github.com/tlo1216/hl7bridge
+homepage: https://pypi.org/project/hl7bridge/
+install: 'pip install hl7bridge'
+plugs_into: [WintEHR]
+maintainers:
+  - name: Tom O'Sullivan
+    github: tlo1216
+license: Apache-2.0
+tier: community
+tags: [hl7, hl7v2, fhir, mllp, interoperability, dicom, synthetic-data]
+added: 2026-12-09
